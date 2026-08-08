@@ -1,0 +1,26 @@
+# Rust build output
+**/target/
+
+# Generated firmware and linker artifacts
+**/*.elf
+**/*.hex
+**/*.bin
+**/*.map
+
+# macOS metadata
+.DS_Store
+**/.DS_Store
+
+# Logs and temporary files
+*.log
+*.tmp
+
+# Common IDE-local state
+.idea/
+**/.idea/
+.vscode/
+**/.vscode/
+
+# STM32CubeIDE generated build folders
+**/Debug/
+**/Release/
