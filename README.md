@@ -14,6 +14,12 @@ project/
 └── src/main.rs         
 ```
 
+当前实验：
+
+- `闪烁灯`：第一份最小固件，熟悉编译、烧录、GPIO 和定时器。
+- `控制灯`：练习多个 LED、按键与流水灯控制。
+- [`触摸屏`](./触摸屏/)：XPT2046 电阻触摸、NT35310 LCD、FSMC 和基本图形绘制。
+
 ## 开发前置准备
 
 ### 硬件层面
@@ -92,6 +98,8 @@ runner = "probe-rs run --chip STM32F103ZE"
 
 - [本项目的硬件参考手册](./参考资料/硬件参考手册.pdf)
 - [本硬件的开发指南（新人不知道做点什么的话可以看看）](./参考资料/开发指南（新人不知道做什么可以看看）.pdf)
+- [NT35310 LCD 控制器数据手册](./参考资料/NT35310数据手册.pdf)
+- [触摸屏与 LCD 实验说明](./触摸屏/README.md)
 - [stm32f1xx-hal](https://docs.rs/stm32f1xx-hal)
 - [probe-rs](https://probe.rs/)
 - [cortex-m-rt](https://docs.rs/cortex-m-rt)

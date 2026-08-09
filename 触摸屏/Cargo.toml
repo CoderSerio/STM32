@@ -1,0 +1,22 @@
+[package]
+name = "touch-screen-probe"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[features]
+default = ["lcd-ui"]
+lcd-ui = []
+
+[dependencies]
+cortex-m = "0.7"
+cortex-m-rt = "0.7"
+embedded-hal = "0.2.7"
+nb = "1.1"
+panic-halt = "1.0"
+stm32f1xx-hal = { version = "0.11", features = ["stm32f103", "high"] }
+
+[profile.release]
+opt-level = "s"
+lto = true
+debug = true
