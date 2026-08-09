@@ -44,13 +44,33 @@ fn main() -> ! {
     // constrain 包装成 HAL 提供的受约束 API，做一层包装
     // HAL 是 Hardware Abstraction Layer
     let mut rcc = dp.RCC.constrain();
+    let mut gpio_a = dp.GPIOA.split(&mut rcc);
     let mut gpio_b = dp.GPIOB.split(&mut rcc);
+    let mut gpio_e = dp.GPIOE.split(&mut rcc);
 
-    // 接到 PB5，是一个 LED，低电平点亮。
+    // 两颗板载 LED 都是低电平点亮。
+    // LED0 (red)   -> PB5
+    // LED1 (green) -> PE5
     // 这个 api 实际上同时做两件事：
     // 确认模式（说实话不太理解）：它是输入、推挽输出，还是开漏输出？
     // 确认电平：高/低
-    let mut led = gpio_b.pb5.into_push_pull_output(&mut gpio_b.crl);
+    let mut led0 = gpio_b.pb5.into_push_pull_output(&mut gpio_b.crl);
+    let mut led1 = gpio_e.pe5.into_push_pull_output(&mut gpio_e.crl);
+    led0.set_high(); // 初始熄灭
+    led1.set_high(); // 初始熄灭
+
+    // 两个普通按键接地，按下时读取到低电平；因此使用内部上拉输入。
+    // KEY0 -> PE4, KEY1 -> PE3
+    let key0 = gpio_e.pe4.into_pull_up_input(&mut gpio_e.crl);
+    let key1 = gpio_e.pe3.into_pull_up_input(&mut gpio_e.crl);
+
+    // WK_UP 的硬件接法与 KEY0/KEY1 相反：按下时为高电平。
+    // 它使用内部下拉输入，按下时应判断为 high。
+    let key_up = gpio_a.pa0.into_pull_down_input(&mut gpio_a.crl);
+
+    // TPAD 是板载电容触摸区域，连接 PA1。
+    // 先保留原始引脚；后续实现电容触摸测量时，会把它切换为对应模式。
+    let tpad = gpio_a.pa1;
 
     // 这里就用到了上面刚学到的知识了，拿cp开个时钟。按 HAL 默认 RCC 所选时钟，
     // 将其配置为 1 Hz 定时器。
@@ -80,13 +100,19 @@ fn main() -> ! {
 
         if tickes >= 2 {
             // 用翻转电平，避免假定具体的亮/灭电压极性。
-            led.toggle();
+            led0.toggle();
             tickes = 0;
         }
 
-        // led.set_high(); // 输出高电平，LED0 熄灭
-        // led.set_low();  // 输出低电平，LED0 点亮
-        // led.toggle();   // 翻转当前状态
+        // led0.set_high(); // 输出高电平，LED0 熄灭
+        // led0.set_low();  // 输出低电平，LED0 点亮
+        // led0.toggle();   // 翻转当前状态
+        // led1.set_low();  // 输出低电平，LED1 点亮
+
+        // 你接下来写的“按钮/跑马灯”逻辑会使用：
+        // key0、key1、key_up、led0、led1。
+        // tpad 暂时只保留，不要把它当成普通按键读取。
+        let _ = (&key0, &key1, &key_up, &tpad, &mut led1);
 
         // 这个，就是走一条 NOP 指令，就是啥也不做，消耗一个 CPU 周期
         // 这一部分代码写下来其实还是不知道有什么用

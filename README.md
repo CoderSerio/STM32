@@ -61,12 +61,7 @@ Mac → USB → ST-Link → JTAG/SWD → STM32F103ZE
 
 ## 编译与烧录
 
-还是以 blink 那个项目为例子。进入项目目录：
-
-```bash
-cd f103-rust-blink
-```
-
+还是以 闪烁灯 那个项目为例子，
 先只检查能否编译，不触碰开发板：
 
 ```bash
@@ -95,8 +90,8 @@ runner = "probe-rs run --chip STM32F103ZE"
 
 ## 参考资料
 
-- 正点原子《精英 V2 硬件参考手册》
-- 正点原子《STM32F103 精英开发指南》与 HAL 例程
+- [本项目的硬件参考手册](./参考资料/硬件参考手册.pdf)
+- [本硬件的开发指南（新人不知道做点什么的话可以看看）](./参考资料/开发指南（新人不知道做什么可以看看）.pdf)
 - [stm32f1xx-hal](https://docs.rs/stm32f1xx-hal)
 - [probe-rs](https://probe.rs/)
 - [cortex-m-rt](https://docs.rs/cortex-m-rt)
